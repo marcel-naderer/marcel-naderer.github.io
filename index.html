@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcel Naderer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* black and white: the photo carries the mood, type stays quiet */
+  --black:#0F0F0F;
+  --white:#FFFFFF;
+  --paper:#F4F4F2;
+  --grey:#6E6E6B;
+  --line:#D9D9D6;
+  --font:"Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--black);color:var(--black);font-family:var(--font);font-size:18px;line-height:1.65}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* landing */
+.landing{position:relative;min-height:100%;display:flex;align-items:flex-end;color:var(--white);background:#222 url("img/mountain.jpg") center 55%/cover no-repeat}
+.landing::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.05) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,.72) 100%)}
+.intro{position:relative;width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,64px) clamp(48px,9vh,96px);display:flex;align-items:flex-end;gap:clamp(20px,3vw,36px);flex-wrap:wrap}
+.me{width:clamp(110px,13vw,150px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.9);padding:0;cursor:pointer;background:#333;flex:none}
+.me img{width:100%;height:100%;object-fit:cover;display:block}
+.landing h1{font-weight:300;font-size:clamp(46px,7.5vw,104px);line-height:.95;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.landing .line{margin:0;font-size:clamp(16px,1.8vw,20px);font-weight:400;opacity:.92}
+.go{margin-top:26px;font:500 16px var(--font);color:var(--black);background:var(--white);border:0;border-radius:999px;padding:13px 28px;cursor:pointer;transition:opacity .2s}
+.go:hover{opacity:.85}
+.gh{color:var(--white);font-size:15px;font-weight:500;margin-left:18px;text-decoration:none;opacity:.85}
+.gh:hover{opacity:1;text-decoration:underline}
+
+/* content */
+.content{display:none;background:var(--paper)}
+body.open .content{display:block}
+.wrap{max-width:1000px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+section{padding:clamp(64px,10vw,110px) 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.label{font-size:14px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0 0 22px}
+h2{font-weight:300;font-size:clamp(34px,4.6vw,54px);line-height:1.1;letter-spacing:-.015em;margin:0 0 26px;text-wrap:balance}
+h3{font-weight:600;font-size:20px;line-height:1.3;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 14px;max-width:62ch}
+.muted{color:var(--grey)}
+.lead{font-size:clamp(19px,2vw,22px);font-weight:300;line-height:1.55}
+
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center;margin-bottom:56px}
+.robot{aspect-ratio:4/3;background:#E4E4E1;display:grid;place-items:center;color:var(--grey);font-size:15px;text-align:center;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.proj{border-top:1px solid var(--black);padding-top:18px}
+.tag{font-size:14px;color:var(--grey);margin-bottom:8px;display:block}
+
+.rows{display:grid}
+.row{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:1px solid var(--black)}
+.when{color:var(--grey);font-variant-numeric:tabular-nums;font-size:16px;padding-top:2px}
+.row p{margin:0}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--black);border-radius:999px;padding:7px 16px;font-size:16px}
+
+.dark{background:var(--black);color:var(--white);border:0}
+.dark .label,.dark .muted{color:#A3A3A0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
+.btn{display:inline-block;text-decoration:none;font:500 16px var(--font);border-radius:999px;padding:13px 28px;background:var(--white);color:var(--black)}
+.btn.ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.6)}
+.top{display:inline-block;margin-top:40px;background:none;border:0;color:#A3A3A0;font:400 15px var(--font);cursor:pointer;padding:0}
+
+@media (max-width:760px){
+  .feature,.grid{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:4px}
+}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--white);transition:transform .25s}
+.tile.wide,.tile:not(.wide):not(.nospan):last-child:nth-child(odd){grid-column:1/-1}
+.tile:not(.wide):not(.nospan):last-child:nth-child(odd) .pic{aspect-ratio:21/9}
+.tile:hover{transform:translateY(-4px)}
+.tile:focus-visible{outline:2px solid var(--black);outline-offset:4px}
+.tile .pic{display:grid;aspect-ratio:4/3}
+.tile.wide .pic{aspect-ratio:21/9}
+.tile template{display:none}
+.tile-head{display:flex;flex-direction:column;gap:4px;padding:20px 22px 24px}
+.tile-head .tag{margin:0}
+.tt{font-size:clamp(21px,2.2vw,26px);font-weight:400;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.tile.wide .tt{font-size:clamp(26px,3vw,36px)}
+.about-sec{padding:0}
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;min-height:clamp(560px,58vw,780px)}
+.about-text{align-self:center;padding:clamp(48px,7vw,96px) clamp(24px,4vw,56px) clamp(48px,7vw,96px) max(clamp(20px,5vw,48px),calc((100vw - 1000px)/2 + clamp(20px,5vw,48px)))}
+.about-media{position:relative;overflow:hidden}
+.about-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%;display:block}
+.about-media::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(to right,var(--paper) 0%,rgba(244,244,242,.6) 40%,rgba(244,244,242,0) 100%);pointer-events:none}
+@media (max-width:760px){.about-media::after{width:auto;height:22%;right:0;bottom:auto;background:linear-gradient(to bottom,var(--paper),rgba(244,244,242,0))}}
+@media (max-width:760px){.about{grid-template-columns:1fr;min-height:0}.about-text{padding:56px clamp(20px,5vw,48px) 32px}.about-media{aspect-ratio:4/5}}
+.wip-head{margin:72px 0 24px;border-top:1px solid var(--black);padding-top:28px}
+.sub{font-size:clamp(26px,3vw,34px);font-weight:300;letter-spacing:-.01em;margin:0 0 6px}
+.more{margin-top:8px;font-size:15px;font-weight:500;color:var(--grey)}
+.tile:hover .more{color:var(--black)}
+.pic{background:#E4E4E1;place-items:center;color:var(--grey);font-size:15px;text-align:center;padding:16px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.7);display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,4vw,48px);overflow-y:auto}
+.modal[hidden]{display:none}
+.sheet{position:relative;background:var(--paper);max-width:1240px;width:100%;margin:auto 0}
+.m-pic{display:grid;aspect-ratio:16/8;overflow:hidden}
+.m-pic:has(img),.m-pic:has(video){padding:0}
+.m-pic:has(video[data-full]){aspect-ratio:16/9;background:#000}
+.m-pic video[data-full]{object-fit:contain}
+.m-pic img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.m-body{padding:clamp(22px,4vw,44px)}
+.m-body h3{font-size:clamp(28px,3.4vw,38px);font-weight:400;letter-spacing:-.01em;margin:4px 0 14px}
+.pic.has-img{padding:0;overflow:hidden;position:relative}
+.pic.has-img img,.pic.has-img video,.m-pic img,.m-pic video{position:absolute;inset:0}
+.pic video,.m-pic video{width:100%;height:100%;object-fit:cover;display:block}
+.m-pic{position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:26px 0}
+.gallery.figs{grid-template-columns:3fr 2fr;align-items:center}
+.gallery.figs img{aspect-ratio:auto;object-fit:contain;background:#fff}
+.gallery.figs3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery.figs3 img{aspect-ratio:1/1;object-fit:contain;background:#fff}
+.gallery.figs3.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery.figs3 img.span{grid-column:1/-1;aspect-ratio:2/1}
+.gallery.figs3.g2 img{aspect-ratio:4/5}
+.gallery.figs3.g2 img.span{aspect-ratio:16/10}
+.gallery.figs3 img.photo{object-fit:cover}
+.exo-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0}
+.exo-media video,.exo-media img{width:100%;aspect-ratio:3/4;display:block;background:#000;object-fit:contain}
+.exo-media img{object-fit:cover}
+.gallery.stack{grid-template-columns:1fr}
+.gallery.stack img{aspect-ratio:auto;height:auto}
+.gallery.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery.two img{aspect-ratio:4/3}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+@media (max-width:560px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{margin:20px auto 8px;width:90%}
+.step img{width:100%;display:block;background:#fff}
+.step-vid{width:90%;display:block;margin:20px auto 8px;background:#000}
+.step-vid.portrait{max-width:504px;margin-left:auto;margin-right:auto}
+.pic.ph{display:grid;aspect-ratio:16/9;margin:20px 0 8px}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.flow span{border:1px solid var(--black);padding:10px 16px;font-weight:500;display:flex;flex-direction:column}
+.flow small{font-weight:400;color:var(--grey);font-size:13px}
+.flow b{font-weight:300;font-size:22px}
+.m-body h4{margin-top:40px}
+.m-body h4.subh{margin-top:28px;padding-left:18px;border-left:2px solid var(--line)}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--white);font:300 28px/1 var(--font);cursor:pointer}
+h4{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin:28px 0 10px}
+.m-body ul{margin:0 0 20px;padding-left:20px;max-width:75ch}
+.m-body li{margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:26px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.stats b{display:block;font-weight:300;font-size:44px;line-height:1}
+.stats span{font-size:15px;color:var(--grey)}
+.chips.small span{font-size:14px;padding:5px 12px;border-color:#9a9a97}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:4px 0 16px}
+.links a{font-weight:500}
+body.locked{overflow:hidden}
+@media (max-width:760px){.tiles{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="landing" id="start">
+  <div class="intro">
+    <button class="me" id="me" aria-label="Get to know Marcel"><img src="img/me.jpg" alt="Marcel Naderer"></button>
+    <div>
+      <h1>Marcel Naderer</h1>
+      <p class="line">Robotics engineer · Innsbruck, Austria</p>
+      <button class="go" id="go">Get to know me</button>
+      <a class="gh" href="https://github.com/marcel-naderer" target="_blank" rel="noopener">GitHub</a>
+      <a class="gh" href="https://www.linkedin.com/in/marcel-naderer-8a1300164" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<main class="content" id="content">
+  <section id="about" class="about-sec">
+    <div class="about">
+      <div class="about-text">
+        <p class="label">About</p>
+          <h2>Hi, I'm Marcel.</h2>
+          <p class="lead">I'm a robotics engineer from Austria who loves building things. I spent five years in heavy industry, building control systems for steel plants. I studied in Austria, South Korea and Taiwan. Today I teach robotics and control engineering at MCI in Innsbruck. When I'm not working, you'll find me skiing or climbing in the mountains around Innsbruck.</p>
+      </div>
+      <div class="about-media"><img class="about-pic" src="img/climbing.jpg" alt="Marcel climbing on a rock wall above a fjord"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    <div class="wrap">
+      <p class="label">Projects</p>
+      <h2>Things I've built</h2>
+      <div class="tiles">
+      <button class="tile wide" data-i="0" aria-haspopup="dialog">
+        <span class="pic has-img"><video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload" src="img/twin/title.mp4" poster="img/twin/title-poster.jpg" autoplay muted loop playsinline aria-label="The minidavinci robot performing a task on the desk"></video></span>
+        <span class="tile-head"><span class="tag">Master's thesis · MCI Innsbruck · 2025–2026</span><span class="tt">minidavinci: a desktop surgical robot for autonomous tasks</span><span class="more">Read more →</span></span>
+        <template><span class="tag">Master's thesis · MCI Innsbruck · 2025–2026</span><h3>minidavinci: a desktop surgical robot for autonomous tasks</h3>
+          <p>Surgical robots like the da Vinci cost millions, which keeps most researchers and students away from them. My thesis turns a compact, low-cost version into a platform where you can train a robot policy in simulation on a laptop and run it on the real robot on your desk a moment later.</p>
+
+          <h4>1 · The robot</h4>
+          <p>The minidavinci is a patient-side manipulator with 7 degrees of freedom, built like the arm of a da Vinci system. Its core is a double parallelogram: two linked parallelograms that make the instrument always pivot around one fixed point in space, the remote center of motion. In surgery, this point sits exactly where the instrument enters the body, so the arm can move freely without pushing against the incision. On top of the arm sits a wristed instrument for fine movements and gripping.</p>
+          <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload" class="step-vid portrait" src="img/twin/axes.mp4" poster="img/twin/axes-poster.jpg" autoplay muted loop playsinline aria-label="Each axis of the minidavinci moving in the Isaac Sim twin and on the real robot, with commanded and measured joint angles"></video>
+
+          <h4>2 · The digital twin</h4>
+          <p>The twin starts with the CAD model of the robot in Fusion 360. From there I exported the geometry and built a robot description (URDF) with every link, joint, mass and joint limit, which ROS 2 uses to know the robot's structure. That description is imported into NVIDIA Isaac Sim, where the robot becomes a physics simulation. Both sides speak ROS 2, so the twin and the real robot can be driven with the same commands.</p>
+          <div class="flow"><span>Fusion 360<small>CAD model</small></span><b>→</b><span>ROS 2<small>robot description</small></span><b>→</b><span>Isaac Sim<small>physics simulation</small></span></div>
+          <figure class="step"><img src="img/twin/isaac.jpg" alt="The digital twin in Isaac Sim with its joint control panel" loading="lazy"></figure>
+
+          <h4>3 · Calibration</h4>
+          <p>A CAD model is never exactly the real robot: parts are slightly off, joints have offsets and masses differ. To make the twin match the hardware, I calibrate it in two ways: kinematic and dynamic. For the kinematic calibration, a Qualisys motion capture system tracks marker clusters on the base and the instrument while the robot moves through many poses and an optimization corrects the twin's geometry. The dynamic calibration identifies the masses and the gravity loads, so the twin also moves like the real arm.</p>
+          <figure class="step"><img src="img/twin/calib.jpg" alt="Calibration setup: four Qualisys motion capture cameras and marker clusters on the base and the instrument" loading="lazy"></figure>
+          <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload" class="step-vid" src="img/twin/calib.mp4" poster="img/twin/calib-poster.jpg" autoplay muted loop playsinline aria-label="Kinematic calibration: the Qualisys motion capture system tracks the base and instrument frames while the robot moves"></video>
+
+          <h4>4 · Validating the twin with reinforcement learning</h4>
+          <p>To check whether the twin is good enough, I use reinforcement learning as the test: a policy that is trained only in simulation should work on the real robot without any changes. The better the twin matches the hardware, the smaller the gap between simulation and reality.</p>
+
+          <h4 class="subh">4a · Imitation learning</h4>
+          <p>Learning a task from scratch takes reinforcement learning a long time. So I first show the robot how the task is done. I recorded 10 demonstrations by steering the robot with the joint sliders in the digital twin simulation, as shown in the video below. Imitation learning then turns these demonstrations into a starting policy. Reinforcement learning then builds on that instead of starting from zero.</p>
+          <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload" class="step-vid" src="img/twin/imitation.mp4" poster="img/twin/imitation-poster.jpg" autoplay muted loop playsinline aria-label="Recording demonstrations for imitation learning: the robot is guided through the task while data is collected on the laptop (30x speed)"></video>
+
+          <h4 class="subh">4b · Reinforcement learning in simulation</h4>
+          <p>The policy is trained in Isaac Lab on the calibrated twin. Many copies of the robot train in parallel, so the robot gathers hours of experience in minutes.</p>
+          <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload" class="step-vid" src="img/twin/isaac-screencast.mp4" poster="img/twin/isaac-screencast-poster.jpg" autoplay muted loop playsinline aria-label="Reinforcement learning in Isaac Sim: many copies of the robot training in parallel"></video>
+
+          <h4>5 · Sim-to-real</h4>
+          <p>Finally, the policy trained in simulation is transferred to the real robot. A ROS 2 bridge sends the commands to the robot's controller and the minidavinci performs the task on the desk.</p>
+          <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload" class="step-vid" src="img/twin/sim2real.mp4" poster="img/twin/sim2real-poster.jpg" autoplay muted loop playsinline aria-label="Sim-to-real: the real minidavinci performing the task with the policy trained in simulation (3x speed)"></video>
+
+          <h4>6 · Conclusion</h4>
+          <p>This project was a lot of fun and taught me more than any other project so far. Building a robot from the motors up to a trained policy meant working across every layer: mechanical engineering, electronics and circuit boards, control engineering, ROS 2 and simulation, and finally machine learning. Seeing a policy that was trained only in simulation move the real robot on my desk was the best moment of my studies.</p>
+          <figure class="step"><img src="img/twin/robot.jpg" alt="The minidavinci surgical robot arm with a da Vinci needle driver" loading="lazy" style="max-width:468px;margin:0 auto"></figure>
+        </template>
+      </button>
+      <button class="tile wide" aria-haspopup="dialog">
+        <span class="pic has-img"><img src="img/camper/van-valley.jpg" alt="The self-built camper van parked in a wide alpine valley next to a mountain road"></span>
+        <span class="tile-head"><span class="tag">Personal project</span><span class="tt">My self-built camper van</span><span class="more">Read more →</span></span>
+        <template><span class="tag">Personal project</span><h3>My self-built camper van</h3>
+          <p>Owning a camper was always a dream of mine, so I took an empty Fiat Ducato and built it into a home on wheels myself. It's my biggest project so far and it made me fall in love with woodworking.</p>
+          <h4>What I built</h4>
+          <ul>
+            <li>Insulation, bed, kitchen and storage, with every piece of furniture built from wood.</li>
+            <li>An off-grid electrical system: a second battery, solar panels, a 230 V supply, lights and a fridge.</li>
+            <li>A water system with a 200-liter tank and an outdoor shower, so I can stay out in nature for days.</li>
+            <li>Heating, so the van works in the mountains all year round.</li>
+            <li>A roof rack with two solar panels and a wooden deck to sit on.</li>
+          </ul>
+          <h4>The highlight</h4>
+          <p>A gas-powered pizza oven built into the van, so I can bake my own pizza wherever I park.</p>
+          <div class="gallery">
+            <img src="img/camper/bed.jpg" alt="Relaxing on the bed with a view of the Alps through the back door" loading="lazy">
+            <img src="img/camper/kitchen.jpg" alt="The kitchen with white cabinets, wooden worktops and a gas stove" loading="lazy">
+            <img src="img/camper/rear.jpg" alt="Rear view: bed on top, water tank and electrics underneath" loading="lazy">
+            <img src="img/camper/forest.jpg" alt="The van parked in a pine forest with the sliding door open" loading="lazy">
+            <img src="img/camper/roof.jpg" alt="Roof with two solar panels and a wooden deck" loading="lazy">
+            <img src="img/camper/moka.jpg" alt="Making coffee in the van with the Dolomites outside the door" loading="lazy">
+          </div>
+          <p class="muted">This project taught me more than I expected. I had to plan the whole build, order and coordinate materials and solve problems on the go. These skills improve my daily life and I'm very happy I did it :)</p>
+        </template>
+      </button>
+      <button class="tile" data-i="2" aria-haspopup="dialog">
+        <span class="pic has-img"><img src="img/cyb/team.jpg" alt="Team OptiHeroes in the CYBATHLON hall in Zürich" style="object-position:center 55%"></span>
+        <span class="tile-head"><span class="tag">CYBATHLON 2024 · Journal paper · Team OptiHeroes</span><span class="tt">A smart guide cane for blind users</span><span class="more">Read more →</span></span>
+        <template><span class="tag">CYBATHLON 2024 · Zürich · Team OptiHeroes</span><h3>A smart guide cane for blind users</h3>
+          <p>CYBATHLON, organized by ETH Zürich, is an international competition where people with disabilities race through everyday tasks using assistive technology. In 2024 it added a new discipline for visual impairment and our MCI team OptiHeroes competed in it with our pilot Bernhard Tschulnigg.</p>
+          <h4>What we built</h4>
+          <ul>
+            <li>The Rolling Cane: a smart guide cane with ultrasonic sensor arrays at floor and hip height, vibration motors and a button in the handle and a mount for accessories.</li>
+            <li>A wristband with its own ultrasonic distance sensor and vibration feedback.</li>
+            <li>A smartphone in a custom case, with braille and tactile shapes so the pilot can find everything by touch, plus clip-on accessories such as a light funnel for color detection.</li>
+            <li>An app that recognizes objects, text and colors and reads them out loud, including real-time seat detection with a YOLO model that tells the pilot whether a chair is free.</li>
+          </ul>
+          <div class="gallery figs3 g2">
+            <img src="img/cyb/cane-labeled.jpg" alt="The Rolling Cane with labeled haptic actuators, button, ultrasonic sensor arrays and accessories mount" loading="lazy">
+            <img src="img/cyb/wristband.jpg" alt="The wristband with ultrasonic distance sensor and haptic actuator" loading="lazy">
+            <img src="img/cyb/app.jpg" alt="The app detecting people, backpacks and free seats in the competition hall" loading="lazy">
+            <img src="img/cyb/arena.jpg" alt="The team in the CYBATHLON competition hall in Zürich" loading="lazy">
+            <img class="span photo" src="img/cyb/cane.jpg" alt="Testing the Rolling Cane on an obstacle course in the MCI lab" loading="lazy">
+          </div>
+          <h4>Paper</h4>
+          <p>We published the system and a user study in the <em>Journal of NeuroEngineering and Rehabilitation</em> (2026, open access).</p>
+          <p class="muted" style="font-size:14px">Team photo: MCI</p>
+          <div class="links"><a href="https://doi.org/10.1186/s12984-026-02092-6" target="_blank" rel="noopener">Read the paper ↗</a><a href="https://www.mci.edu/de/component/content/article/6221-das-mci-beim-cybathlon-2024" target="_blank" rel="noopener">MCI article about the team ↗</a></div>
+        </template>
+      </button>
+      <button class="tile" data-i="3" aria-haspopup="dialog">
+        <span class="pic has-img"><video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload" src="img/walker/clip.mp4" data-full="img/walker/full.mp4" poster="img/walker/video-poster.jpg" autoplay muted loop playsinline aria-label="Test of the walking aid: the user leans forward and the walker pushes him back upright"></video></span>
+        <span class="tile-head"><span class="tag">Journal paper · first author · Frontiers in Robotics and AI 2025</span><span class="tt">A robotic walking aid that prevents falls</span><span class="more">Read more →</span></span>
+        <template><span class="tag">Journal paper · first author · Frontiers in Robotics and AI 2025</span><h3>A robotic walking aid that prevents falls</h3>
+          <p>Falls are one of the biggest risks for older people and a normal walker can't do anything when its user starts to lose balance. I built a smart walker that notices when the user tips over and actively pushes them back into a stable, upright position.</p>
+          <h4>How it works</h4>
+          <ul>
+            <li>A small sensor on the chest (a BNO086 IMU with an ESP32-C3) measures the user's posture and sends it wirelessly to the walker.</li>
+            <li>A robotic arm on the walker, with a linear and a rotary actuator, pushes against forward-backward and sideways tilting.</li>
+            <li>An automatic brake locks the wheels with linear actuators as soon as a fall is detected, so the walker can't roll away.</li>
+            <li>A two-layer cascade controller handles the user's balance and the actuators. I tuned its PID gains with particle swarm optimization.</li>
+            <li>A motorized height adjustment fits the handle to each user.</li>
+          </ul>
+          <p>In lab tests, the walker brought the user back to the target posture in under 2.3 seconds, with a response time of 120 ms.</p>
+          <div class="gallery figs3 g2">
+            <img src="img/walker/walker.jpg" alt="The finished robotic walking aid prototype" loading="lazy">
+            <img src="img/walker/cad.jpg" alt="CAD model of the walking aid with motor, linear and rotary actuators, handlebar, height adjustment, user interface and brakes" loading="lazy">
+            <img src="img/walker/imu.jpg" alt="The chest-worn IMU sensor with its axes" loading="lazy">
+            <img src="img/walker/brake-move.jpg" alt="Brake released and engaged" loading="lazy">
+          </div>
+          <p class="muted" style="margin-top:20px">Special thanks to my co-authors Yeongjae Kim and Tae-Hyoung Kim and to Prof. Yeongmi Kim at MCI for the guidance. You did a great job! :)</p>
+          <div class="links"><a href="https://doi.org/10.3389/frobt.2025.1646803" target="_blank" rel="noopener">Read the paper ↗</a></div>
+        </template>
+      </button>
+      <button class="tile" data-i="4" aria-haspopup="dialog">
+        <span class="pic has-img"><img src="img/exo/cover.jpg" alt="Wearing the LeXo arm exoskeleton, thumbs up" style="object-position:center 90%"></span>
+        <span class="tile-head"><span class="tag">Teaching hardware · MCI · 2026</span><span class="tt">LeXo: an arm exoskeleton for students</span><span class="more">Read more →</span></span>
+        <template><span class="tag">Teaching hardware · MCI · 2026</span><h3>LeXo: an arm exoskeleton for students</h3>
+          <p>Rehabilitation robots are much easier to understand when you can wear one. LeXo is an elbow exoskeleton I built together with Isabell Ruff and Johana Wörz for a colleague's lecture at MCI: a motorized joint, my own electronics and a shoulder harness, so students can strap it on and program it themselves.</p>
+          <div class="exo-media">
+            <video disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload" src="img/exo/exo-hd.mp4" poster="img/exo/poster.jpg" autoplay muted loop playsinline aria-label="The LeXo elbow joint moving"></video>
+            <img src="img/exo/frontal.jpg" alt="Wearing LeXo with the shoulder harness, front view" loading="lazy">
+          </div>
+          <h4>How students use it</h4>
+          <ul>
+            <li>They integrate their own sensors into the exoskeleton and read them out. New sensors connect easily through the screw terminals on the right side of the exoskeleton.</li>
+            <li>They connect it to Unity through the built-in Wi-Fi or Bluetooth of the ESP32 and build small games around reaching tasks for arm rehabilitation.</li>
+          </ul>
+          <h4>What we built</h4>
+          <ul>
+            <li>Mostly 3D-printed mechanics with an upper-arm and forearm shell, Velcro straps and a shoulder harness.</li>
+            <li>A custom circuit board with an ESP32, motor driver, connectors for vibration motors and a Hall sensor, a buzzer and a built-in battery.</li>
+            <li>The control of the motorized elbow joint.</li>
+          </ul>
+          <div class="gallery stack">
+            <img src="img/exo/electronics.jpg" alt="Inside LeXo: custom circuit board with ESP32, connectors and battery" loading="lazy">
+            <img src="img/exo/assembly.jpg" alt="LeXo laid flat, showing the upper-arm and forearm shells and the joint" loading="lazy">
+          </div>
+        </template>
+      </button>
+      <button class="tile" aria-haspopup="dialog">
+        <span class="pic has-img"><img src="img/labs/haptic.jpg" alt="Wearable Electronics Lab: vibration motor circuit on a 3D breadboard with a XIAO ESP32-C6, next to the circuit diagram and an explanation of how it works" style="object-fit:contain;background:#3a3c3f"></span>
+        <span class="tile-head"><span class="tag">Teaching tool · MCI · 2026</span><span class="tt">Wearable Electronics Lecture: a self-study guide</span><span class="more">Read more →</span></span>
+        <template><span class="tag">Teaching tool · MCI · 2026</span><h3>Wearable Electronics Lecture: a self-study guide</h3>
+          <p>In my wearables class, students build their own wearable device from sensors, a microcontroller and a display. The students are in their third semester and still beginners in electronics, so I built an electronics guide.</p>
+          <h4>How it works</h4>
+          <ul>
+            <li>Every sensor and actuator used in the course is included, from push buttons and LEDs to a pulse oximeter, IMU and vibration motor.</li>
+            <li>Students pick a part and get the matching circuit on a 3D breadboard with a Seeed XIAO ESP32-C6.</li>
+            <li>They get ready-to-use example code for that part.</li>
+            <li>Each part comes with an explanation of how the sensor works and how the circuit is wired.</li>
+          </ul>
+          <div class="links">
+            <a href="https://marcel-naderer.github.io/wearables-lab/" target="_blank" rel="noopener">Try the Wearable Electronics Lab ↗</a>
+          </div>
+        </template>
+      </button>
+      <button class="tile nospan" data-i="1" aria-haspopup="dialog">
+        <span class="pic has-img" style="background:#fff"><img src="img/uav/system.jpg" alt="System overview: physical model and residual GRU feed a fuzzy logic supervisor that guides the UAV onto the USV" style="object-fit:contain;background:#fff;padding:12px"></span>
+        <span class="tile-head"><span class="tag">IEEE conference paper · accepted · iFUZZY 2026, Taiwan</span><span class="tt">Landing drones on moving boats</span><span class="more">Read more →</span></span>
+        <template><span class="tag">IEEE conference paper · accepted · iFUZZY 2026, Taiwan</span><h3>Landing drones on moving boats</h3>
+          <p class="muted"><em>Real-Time Hybrid Predictive Fuzzy Control for UAV Landing on Moving Platforms</em>. First author, together with researchers at NTUST in Taipei. Accepted for an oral presentation at iFUZZY &amp; FUZZY 2026 in Taichung, Taiwan, on 20 November 2026. The paper will be published in the proceedings after the conference.</p>
+          <p>Landing a drone on an unmanned boat is hard: the boat drifts, waves move the deck and the drone has to hit a small target at the right moment. Our controller predicts where the landing platform will be and decides how to approach and when to touch down.</p>
+          <h4>How it started</h4>
+          <p>During my exchange semester at NTUST in Taipei, one course challenged every team to carry out a project with a mobile robot and write a scientific paper about it. The team with the best paper got an A+ and the chance to publish it. I led our team, we won and our paper was accepted at iFUZZY &amp; FUZZY 2026 on 20 November. I'll add the link here as soon as it's published.</p>
+          <h4>How it works</h4>
+          <ul>
+            <li>A physical model predicts the motion of the platform.</li>
+            <li>A small neural network (a residual GRU) learns from the boat's movements and the wind what the physical model gets wrong and corrects the prediction.</li>
+            <li>A fuzzy logic supervisor combines both and switches the drone between approach and landing modes in real time.</li>
+          </ul>
+          <h4>Test drone</h4>
+          <p>Holybro X650 frame with a Pixhawk 6C flight controller and M10 GPS, an Intel RealSense camera to see the landing marker and an NVIDIA Jetson Xavier NX running the controller on board.</p>
+          <div class="gallery figs">
+            <img src="img/uav/landing.jpg" alt="The drone touching down on a landing marker during a test" loading="lazy" style="object-fit:cover">
+            <img src="img/uav/hardware.jpg" alt="The test drone with labeled components: Holybro X650, Pixhawk M10 GPS, Pixhawk 6C, Intel RealSense camera, Jetson Xavier NX" loading="lazy">
+          </div>
+          <p class="muted" style="margin-top:20px">Special thanks to my team: Sergi Sanmartin, Gaetan Soudée and Yu-Chen Liu and to Prof. Min-Fan Ricky Lee at NTUST for the guidance.</p>
+        </template>
+      </button>
+      </div>
+
+      <div class="wip-head">
+        <h3 class="sub">Work in progress</h3>
+      </div>
+      <div class="tiles">
+      <button class="tile" data-i="6" aria-haspopup="dialog">
+        <span class="pic">bird feeder photo</span>
+        <span class="tile-head"><span class="tag">Side project · in progress</span><span class="tt">Solar-powered smart bird feeder</span><span class="more">Read more →</span></span>
+        <template><span class="tag">Side project · in progress</span><h3>Solar-powered smart bird feeder</h3>
+          
+          <p>A motion sensor spots a bird, wakes up a small camera and streams the video to my phone. It runs on a battery with a solar panel, so a second low-power chip watches the battery and keeps the camera off at night or when power is low.</p>
+        </template>
+      </button>
+      <button class="tile" aria-haspopup="dialog">
+        <span class="pic">screenshot of a game against the engine on Lichess</span>
+        <span class="tile-head"><span class="tag">Side project · in progress</span><span class="tt">A chess engine that learns by itself</span><span class="more">Read more →</span></span>
+        <template><span class="tag">Side project · in progress</span><h3>A chess engine that learns by itself</h3>
+          <p>Just for fun, I'm building a chess engine with reinforcement learning. It already plays real games and you can challenge it on Lichess.</p>
+          <p>Right now I'm working on the training. Instead of only rewarding wins, I want the engine to be rewarded for recognizing tactical patterns like forks, so it learns to spot good ideas earlier and keeps getting stronger.</p>
+        </template>
+      </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
+    <div class="sheet">
+      <button class="close" id="close" aria-label="Close">×</button>
+      <div class="pic m-pic" id="m-pic"></div>
+      <div class="m-body" id="m-body"></div>
+    </div>
+  </div>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="label">Experience</p>
+      <div class="rows">
+        <div class="row"><span class="when">2026 – today</span><div><h3>Lecturer, MCI Innsbruck</h3><p class="muted">Part-time lecturer in medical and sports technologies. I teach robotics, control engineering, sensors and actuators, prosthetics and rehabilitation and a block on physical AI. I also design lab courses with real hardware, from robot arms to wearable sensors.</p></div></div>
+        <div class="row"><span class="when">2024 – 2025</span><div><h3>Research assistant, MCI Innsbruck</h3><p class="muted">Worked on medical robotics systems with a focus on embedded systems and control. Designed custom circuit boards for robotic and assistive devices and competed with our team at CYBATHLON 2024 in Zürich.</p></div></div>
+        <div class="row"><span class="when">2016 – 2021</span><div><h3>PLC software engineer and commissioning engineer, Primetals Technologies</h3><p class="muted">Developed and deployed industrial automation and control systems for continuous casting machines. Contributed to the commissioning of state-of-the-art systems, including slab casting (CGM23, Tata Steel, IJmuiden) and bloom casting (voestalpine Donawitz), working on site in international environments.</p></div></div>
+        <div class="row"><span class="when">2012 – 2015</span><div><h3>Summer jobs, voestalpine</h3><p class="muted">Blast furnace operations and technical office.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <p class="label">Education</p>
+      <div class="rows">
+        <div class="row"><span class="when">2024 – 2026</span><div><h3>MSc Medical Technologies, MCI Innsbruck</h3><p class="muted">Including a semester at NTUST in Taipei, Taiwan.</p></div></div>
+        <div class="row"><span class="when">2021 – 2024</span><div><h3>BSc Mechatronics, Robotics and Automation, MCI Innsbruck</h3><p class="muted">Including a semester at Sungkyunkwan University, South Korea.</p></div></div>
+        <div class="row"><span class="when">2010 – 2015</span><div><h3>HTL Neufelden</h3><p class="muted">Mechatronics, robotics and automation.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <p class="label">What I bring</p>
+      <div class="chips">
+        <span>Robot simulation (Isaac Sim)</span><span>Digital twins</span><span>Reinforcement learning</span><span>ROS 2</span><span>Python</span><span>C / C++</span><span>Control engineering</span><span>Motor control</span><span>Circuit board design</span><span>Industrial automation</span><span>Commissioning on site</span>
+      </div>
+      <p style="margin-top:26px" class="muted">German (native) · English (fluent) · basic Mandarin and Korean</p>
+    </div>
+  </section>
+
+  <section class="dark" id="contact">
+    <div class="wrap">
+      <p class="label">Contact</p>
+      <h2>Like what you see? :) Let's get in touch.</h2>
+      <div class="actions">
+        <a class="btn" href="mailto:marcel.naderer@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/marcel-naderer-8a1300164" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/marcel-naderer" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="muted">marcel.naderer@gmail.com</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function openUp(){document.body.classList.add('open');document.getElementById('about').scrollIntoView({behavior:smooth?'smooth':'auto'});}
+  document.getElementById('go').addEventListener('click',openUp);
+  document.getElementById('me').addEventListener('click',openUp);
+  
+  var modal=document.getElementById('modal'),last=null;
+  function show(t){last=t;var tp=t.querySelector('template');document.getElementById('m-body').innerHTML=tp.innerHTML;
+    document.getElementById('m-body').querySelector('h3').id='m-title';
+    var mp=document.getElementById('m-pic');mp.innerHTML=t.querySelector('.pic').innerHTML;var v=mp.querySelector('video[data-full]');if(v){v.src=v.dataset.full;v.loop=true;v.muted=true;v.play&&v.play().catch(function(){});}
+    modal.hidden=false;document.body.classList.add('locked');modal.scrollTop=0;document.getElementById('close').focus();document.querySelectorAll('#m-body video,#m-pic video').forEach(function(x){x.muted=true;x.play&&x.play().catch(function(){});});}
+  function hide(){document.querySelectorAll('#m-pic video,#m-body video').forEach(function(x){x.pause();});modal.hidden=true;document.body.classList.remove('locked');if(last)last.focus();}
+  document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){show(t);});});
+  document.getElementById('close').addEventListener('click',hide);
+  modal.addEventListener('click',function(e){if(e.target===modal)hide();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)hide();});
+})();
+</script>
+</body>
+</html>
